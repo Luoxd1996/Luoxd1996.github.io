@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xiangde Luo</title>
+<meta name="description" content="Xiangde Luo, postdoctoral scholar at Stanford working on computational pathology, spatial omics and AI for precision oncology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky identity sidebar + content column; papers grouped under three research lines,
+   each paired with its main figure. Palette from H&E stain: hematoxylin indigo is the accent,
+   eosin pink marks highlights only. */
+:root{
+ --bg:#FAF9FC; --fg:#1D1A2B; --muted:#5F5974; --line:#E2DEEC;
+ --hema:#3B3790; --hema-soft:#E8E6F6; --eosin:#B23A6B; --eosin-soft:#F9E5EE; --figure-bg:#FFFFFF;
+ --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#13111A; --fg:#ECE9F4; --muted:#A49EB9; --line:#2C2839;
+ --hema:#B1ABF6; --hema-soft:#26233F; --eosin:#F390B8; --eosin-soft:#3A1F2C; --figure-bg:#F3F2F6; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#13111A; --fg:#ECE9F4; --muted:#A49EB9; --line:#2C2839;
+ --hema:#B1ABF6; --hema-soft:#26233F; --eosin:#F390B8; --eosin-soft:#3A1F2C; --figure-bg:#F3F2F6; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:var(--hema);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--hema) 30%,transparent)}
+a:hover{border-bottom-color:currentColor}
+:focus-visible{outline:2px solid var(--hema);outline-offset:2px;border-radius:2px}
+sup{font-size:.7em;line-height:0}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);gap:56px;max-width:1160px;margin:0 auto;
+ padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+aside{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;padding-block:40px 24px;display:flex;flex-direction:column;gap:16px}
+.photo{width:116px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+aside h1{font-size:1.7rem;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+.who{margin:6px 0 0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font:500 .72rem/1.5 var(--font-mono);color:var(--hema);background:var(--hema-soft);border-radius:4px;padding:2px 8px}
+.side-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.side-links a{border:0}
+.metrics{margin:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 22px}
+.metrics dt{grid-row:2;font:400 .68rem/1.4 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.metrics dd{grid-row:1;margin:0;font-weight:600;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.metrics-note{font:400 .68rem/1.4 var(--font-mono);color:var(--muted);margin:-10px 0 0}
+.toc{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.toc a{display:block;border:0;color:var(--muted);font:500 .78rem/1.9 var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
+.toc a:hover,.toc a[aria-current]{color:var(--hema)}
+main{padding-block:40px 40px;max-width:760px;min-width:0}
+section{margin-bottom:48px}
+h2{display:flex;align-items:center;gap:14px;font:500 .78rem/1 var(--font-mono);text-transform:uppercase;letter-spacing:.14em;color:var(--hema);margin:0 0 18px}
+h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.lede{font-size:1.1rem;line-height:1.55;margin:0 0 10px;max-width:64ch}
+.about p:not(.lede){color:var(--muted);max-width:64ch;margin:0 0 10px}
+.news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.news li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;font-size:.95rem}
+.news time{font:500 .78rem/1.9 var(--font-mono);color:var(--muted);white-space:nowrap}
+details summary{cursor:pointer;font:500 .78rem/1 var(--font-mono);color:var(--hema);margin-top:12px;width:max-content;text-transform:uppercase;letter-spacing:.08em}
+details[open] summary{margin-bottom:10px}
+.theme{margin-bottom:36px}
+.theme:last-of-type{margin-bottom:20px}
+.theme-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:4px}
+.theme h3{font-size:1.22rem;font-weight:600;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.theme .span{font:500 .78rem/1 var(--font-mono);color:var(--muted)}
+.theme-desc{color:var(--muted);margin:0 0 16px;font-size:.95rem;max-width:64ch}
+.pubs{display:flex;flex-direction:column;gap:20px}
+.pub{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start}
+.thumb{width:100%;max-width:100%;height:auto;display:block;background:var(--figure-bg);border-radius:8px;border:1px solid var(--line);padding:8px}
+.thumb-ph{aspect-ratio:16/10;background:var(--hema-soft);border-color:transparent;color:var(--hema);display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;gap:2px}
+.thumb-ph strong{font-size:1rem;font-weight:600;line-height:1.2}
+.thumb-ph span{font:400 .7rem/1.3 var(--font-mono);opacity:.85}
+.pub h4{font-size:1.02rem;font-weight:600;line-height:1.42;margin:0 0 4px;text-wrap:balance}
+.authors{color:var(--muted);font-size:.88rem;margin:0}
+.authors b{color:var(--fg);font-weight:600}
+.cm{font-size:.62em}
+.venue{margin:6px 0 0;font-size:.9rem}
+.venue em{font-style:italic}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:6px;font:400 .8rem/1.5 var(--font-mono);color:var(--muted)}
+.badge{color:var(--eosin);background:var(--eosin-soft);border-radius:4px;padding:1px 8px;font-weight:500}
+.cites{color:var(--fg)}
+.meta a{border:0;color:var(--hema)}
+.note{font:400 .78rem/1.6 var(--font-mono);color:var(--muted);margin:0}
+.repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.repos li{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.repos a{font:500 .9rem/1.4 var(--font-mono);border:0}
+.repos p{margin:0;color:var(--muted);font-size:.9rem}
+.repos .st{font:500 .82rem/1.4 var(--font-mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px}
+.row .yr{font:500 .78rem/1.9 var(--font-mono);color:var(--muted)}
+.row .sub{display:block;color:var(--muted);font-size:.9rem}
+h3.minor{font:500 .74rem/1 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 10px}
+h3.minor:first-of-type{margin-top:0}
+.repos li:last-child{border-bottom:0}
+main section:last-of-type{margin-bottom:20px}
+footer{color:var(--muted);font:400 .78rem/1.6 var(--font-mono);padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:980px){
+ .shell{grid-template-columns:1fr;gap:0}
+ aside{position:static;padding-block:28px 0}
+ .toc{display:none}
+ main{padding-top:24px}
+}
+@media (max-width:640px){
+ .pub{grid-template-columns:1fr;gap:12px}
+ .news li,.row{grid-template-columns:1fr;gap:0}
+ .repos li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+ .repos p{grid-column:1/-1;grid-row:2}
+ section{margin-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell"><aside>
+<img class="photo" src="assets/photo.jpg" alt="Portrait of Xiangde Luo">
+<div><h1>Xiangde Luo</h1><p class="who">Postdoctoral Scholar<br>Department of Radiation Oncology<br>Stanford University School of Medicine</p></div>
+<div class="kw"><span>Computational pathology</span><span>Multimodal foundation models</span><span>AI for Science</span><span>Spatial omics</span></div>
+<ul class="side-links"><li><a href="mailto:luoxd96@stanford.edu">Email</a></li><li><a href="https://orcid.org/0000-0001-8574-0005">ORCID</a></li><li><a href="https://github.com/Luoxd1996">GitHub</a></li><li><a href="https://www.linkedin.com/in/xiangde-luo-b10376205">LinkedIn</a></li><li><a href="https://luoxd1996.github.io/files/xiangde_luo_cv.pdf">CV (PDF)</a></li><li><a href="https://scholar.google.com/citations?user=dD4HLS4AAAAJ&hl=en">Google Scholar</a></li><li><a href="https://profiles.stanford.edu/xiangde-luo">Stanford Profile</a></li></ul>
+<dl class="metrics"><dd>20,000+</dd><dt>citations</dt><dd>32</dd><dt>h-index</dt><dd>48</dd><dt>i10-index</dt></dl>
+<p class="metrics-note">Google Scholar, Nov 2026</p>
+<ul class="toc"><li><a href="#about">About</a></li><li><a href="#news">News</a></li><li><a href="#research">Research</a></li><li><a href="#cv">Experience</a></li><li><a href="#service">Service</a></li><li><a href="#code">Open source</a></li></ul>
+</aside><main>
+<section id="about" class="about"><h2>About</h2><p class="lede">I am a postdoctoral scholar in the Department of Radiation Oncology at Stanford University School of Medicine, working with <a href="https://scholar.google.com/citations?user=Y89JnCYAAAAJ&hl=en">Prof. Ruijiang Li</a>. My research develops AI for precision oncology using routine pathology slides, ranging from disease diagnosis and the prediction of biomarkers, prognosis and treatment response to linking tissue morphology with spatial omics for biological discovery.</p><p>I build computational pathology methods and multimodal foundation models to understand how molecular signals and cellular neighborhoods relate to cancer outcomes and treatment response, and to discover predictive biomarkers.</p><p>I received my Ph.D. (2024) and B.Eng. (2018) from the University of Electronic Science and Technology of China, advised by <a href="https://scholar.google.com/citations?user=oiBMWK4AAAAJ&hl=zh-CN">Prof. Shaoting Zhang</a>. During my Ph.D. I developed widely used methods and open-source tools for annotation-efficient medical image segmentation. I have also led international benchmark challenges for radiotherapy planning, including <a href="https://segrap2023.grand-challenge.org/">SegRap2023</a> and <a href="https://hilab-git.github.io/SegRap2025_Challenge/">SegRap2025</a> at MICCAI and <a href="https://mmis2024.vercel.app/">MMIS 2024</a> at ACM Multimedia.</p></section>
+<section id="news"><h2>News</h2><ul class="news">
+<li><time datetime="2026-10">Oct 2026</time><span><b>ELF</b> was published in <i>Cancer Cell</i> as a <a href="https://www.sciencedirect.com/science/article/pii/S1535610826003855">Featured Article</a>, with an accompanying <a href="https://www.sciencedirect.com/science/article/pii/S1535610826003909">Preview</a> and coverage in <a href="https://doi.org/10.1158/2159-8290.CD-NW2026-0093">Cancer Discovery News</a>.</span></li>
+<li><time datetime="2026-10">Oct 2026</time><span>Listed in the Stanford/Elsevier <a href="https://topresearcherslist.com/Home/Profile/1186355">World’s Top 2% Scientists</a> for the second year.</span></li>
+<li><time datetime="2026-09">Sep 2026</time><span><b>CELLO</b>, single-cell spatial transcriptomics prediction from histology, was accepted to <i>NeurIPS 2026</i>. Congratulations to <a href="https://scholar.google.co.uk/citations?user=1uyjK9IAAAAJ&hl=en">Zijun Gao</a>.</span></li>
+<li><time datetime="2026-08">Aug 2026</time><span><b>nnMIL</b> was published in <i>Nature Biomedical Engineering</i> (<a href="https://www.nature.com/articles/s41551-026-01767-8">paper</a>, <a href="https://www.nature.com/articles/s41551-026-01766-9">research briefing</a>).</span></li>
+<li><time datetime="2026-07">Jul 2026</time><span>Serving as Area Chair for <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI 2027</a>.</span></li>
+</ul><details><summary>Earlier news</summary><ul class="news">
+<li><time datetime="2026-02">Feb 2026</time><span>Serving as Area Chair for MICCAI 2026.</span></li>
+<li><time datetime="2025-11">Nov 2025</time><span>Released the <a href="https://github.com/Luoxd1996/nnMIL">nnMIL</a> codebase for computational pathology research.</span></li>
+<li><time datetime="2025-09">Sep 2025</time><span>Listed in the <a href="https://topresearcherslist.com/Home/Profile/1186355">World’s Top 2% Scientists</a> (2025).</span></li>
+<li><time datetime="2025-05">May 2025</time><span>Served as Area Chair for MICCAI 2025.</span></li>
+<li><time datetime="2024-12">Dec 2024</time><span>The <a href="https://segrap2023.grand-challenge.org/">SegRap2023</a> benchmark report was accepted to <i>Medical Image Analysis</i>. We are organizing <a href="https://hilab-git.github.io/SegRap2025_Challenge/">SegRap2025</a> at MICCAI 2025.</span></li>
+<li><time datetime="2024-11">Nov 2024</time><span>Joined Stanford University School of Medicine as a postdoctoral scholar with Prof. Ruijiang Li.</span></li>
+<li><time datetime="2024-11">Nov 2024</time><span>Multi-center, multi-rater NPC tumor delineation with active learning was accepted to the <i>Red Journal</i> (IJROBP).</span></li>
+<li><time datetime="2024-06">Jun 2024</time><span>Three papers accepted to MICCAI 2024: <a href="https://arxiv.org/pdf/2406.13674">RAOS</a>, <a href="https://arxiv.org/pdf/2406.13645">SFADA-UWF-SLO</a> and <a href="https://arxiv.org/pdf/2407.02893">UGTST</a>.</span></li>
+<li><time datetime="2024-06">Jun 2024</time><span>Dual-reference source-free active domain adaptation for NPC segmentation was accepted to <i>IEEE TMI</i>.</span></li>
+<li><time datetime="2024-05">May 2024</time><span>Defended my Ph.D.</span></li>
+<li><time datetime="2023-04">Apr 2023</time><span>Launched the <a href="https://segrap2023.grand-challenge.org">SegRap2023</a> challenge at MICCAI 2023: GTVnx, GTVnd and 45 OARs for NPC radiotherapy.</span></li>
+<li><time datetime="2023-01">Jan 2023</time><span>Robust NPC tumor delineation on multi-center MRI was accepted to <i>Radiotherapy and Oncology</i>.</span></li>
+<li><time datetime="2022-09">Sep 2022</time><span><a href="https://github.com/HiLab-git/WORD">WORD</a>, a large abdominal organ CT dataset and benchmark, was accepted to <i>Medical Image Analysis</i>.</span></li>
+<li><time datetime="2022-07">Jul 2022</time><span><a href="https://github.com/HiLab-git/SSL4MIS">SSL4MIS</a> passed 1,000 GitHub stars.</span></li>
+<li><time datetime="2022-06">Jun 2022</time><span>Received a <a href="https://conferences.miccai.org/2022/en/MICCAI-2022-STUDENT-TRAVEL-AWARDS.html">MICCAI 2022 Student Travel Award</a>.</span></li>
+<li><time datetime="2022-06">Jun 2022</time><span>Uncertainty rectified pyramid consistency (URPC) was accepted to <i>Medical Image Analysis</i>.</span></li>
+<li><time datetime="2022-03">Mar 2022</time><span>Cross teaching between CNN and Transformer was accepted to MIDL 2022.</span></li>
+<li><time datetime="2021-05">May 2021</time><span>MIDeepSeg was accepted to <i>Medical Image Analysis</i>.</span></li>
+<li><time datetime="2020-12">Dec 2020</time><span>Dual-task consistency (DTC) was accepted to AAAI 2021.</span></li>
+<li><time datetime="2020-10">Oct 2020</time><span>Released <a href="https://github.com/HiLab-git/SSL4MIS">SSL4MIS</a>, a codebase for semi-supervised medical image segmentation.</span></li>
+</ul></details></section>
+<section id="research"><h2>Research &amp; selected papers</h2>
+<div class="theme"><div class="theme-head"><h3>Computational pathology &amp; spatial omics</h3><span class="span">2024–</span></div><p class="theme-desc">Building general frameworks that turn pathology foundation models into reliable clinical predictors, and linking tissue morphology with spatial gene expression at single-cell resolution.</p><div class="pubs">
+<article class="pub"><img class="thumb" src="assets/thumbs/elf.jpg" alt="Main figure of the Cancer Cell 2026 paper" loading="lazy"><div><h4>Ensemble learning of pathology foundation models for precision oncology</h4><p class="authors"><b>Xiangde Luo</b><sup>*</sup>, X. Wang<sup>*</sup>, F. Eweje, X. Zhang, J. L. Gomez Marti, …, C. Vanderbilt, R. Li</p><p class="venue"><em>Cancer Cell</em>, 2026</p><div class="meta"><span class="badge">Featured Article</span><a href="https://www.sciencedirect.com/science/article/pii/S1535610826003855">paper</a><a href="https://www.sciencedirect.com/science/article/pii/S1535610826003909">preview</a><a href="https://doi.org/10.1158/2159-8290.CD-NW2026-0093">news</a><a href="https://github.com/lilab-stanford/ELF">code</a></div></div></article>
+<article class="pub"><img class="thumb" src="assets/thumbs/nnmil.jpg" alt="Main figure of the Nat. Biomed. Eng. 2026 paper" loading="lazy"><div><h4>nnMIL: a generalizable multiple instance learning framework for computational pathology</h4><p class="authors"><b>Xiangde Luo</b>, J. Xiang, Y. Ji, R. Li</p><p class="venue"><em>Nature Biomedical Engineering</em>, 2026</p><div class="meta"><a href="https://www.nature.com/articles/s41551-026-01767-8">paper</a><a href="https://www.nature.com/articles/s41551-026-01766-9">briefing</a><a href="https://github.com/Luoxd1996/nnMIL">code</a></div></div></article>
+<article class="pub"><img class="thumb" src="assets/thumbs/cello.jpg" alt="Main figure of the NeurIPS 2026 paper" loading="lazy"><div><h4>Towards scalable context-aware single-cell spatial transcriptomics prediction from histology images</h4><p class="authors">Z. Gao, C. Gu, J. Xiang, <b>Xiangde Luo</b><sup class="cm" title="Corresponding author">✉&#xFE0E;</sup>, P. A. Heng</p><p class="venue"><em>NeurIPS</em>, 2026</p><div class="meta"><a href="https://arxiv.org/abs/2609.36429">paper</a><a href="https://github.com/zjgao02/CELLO">code</a><a href="https://huggingface.co/datasets/gaozijun/cello_data">dataset</a></div></div></article>
+</div></div>
+<div class="theme"><div class="theme-head"><h3>Robust AI for radiotherapy</h3><span class="span">2021–</span></div><p class="theme-desc">Making delineation models hold up across hospitals, scanners and annotators, and adapting them to new sites without access to source patient data.</p><div class="pubs">
+<article class="pub"><img class="thumb" src="assets/thumbs/al4gtv.jpg" alt="Main figure of the IJROBP 2025 paper" loading="lazy"><div><h4>Generalizable MRI-based nasopharyngeal carcinoma delineation: bridging gaps across multiple centers and raters with active learning</h4><p class="authors"><b>Xiangde Luo</b><sup>*</sup>, H. Wang<sup>*</sup>, J. Xu, L. Li, Y. Zhao, …, G. Wang, W. Liao</p><p class="venue"><em>International Journal of Radiation Oncology, Biology, Physics</em>, 2025</p><div class="meta"><a href="https://www.sciencedirect.com/science/article/pii/S0360301624036447">paper</a><a href="https://github.com/Luoxd1996/AL4GTVSeg">code</a><a href="https://github.com/whq-xxh/SFADA-GTV-Seg">multi-center data</a></div></div></article>
+<article class="pub"><img class="thumb" src="assets/thumbs/activegtv.jpg" alt="Main figure of the IEEE TMI 2024 paper" loading="lazy"><div><h4>Dual-reference source-free active domain adaptation for nasopharyngeal carcinoma tumor segmentation across multiple hospitals</h4><p class="authors">H. Wang, J. Chen, S. Zhang, Y. He, J. Xu, M. Wu, J. He, W. Liao, <b>Xiangde Luo</b><sup class="cm" title="Corresponding author">✉&#xFE0E;</sup></p><p class="venue"><em>IEEE Transactions on Medical Imaging</em>, 2024</p><div class="meta"><a href="https://ieeexplore.ieee.org/document/10553522">paper</a><a href="https://github.com/whq-xxh/Active-GTV-Seg">code</a></div></div></article>
+<article class="pub"><img class="thumb" src="assets/thumbs/robustnpc.jpg" alt="Main figure of the Radiother. Oncol. 2023 paper" loading="lazy"><div><h4>Deep learning-based accurate delineation of primary gross tumor volume of nasopharyngeal carcinoma on heterogeneous magnetic resonance imaging: a large-scale and multi-center study</h4><p class="authors"><b>Xiangde Luo</b>, W. Liao, Y. He, F. Tang, M. Wu, …, S. Zhang, G. Wang</p><p class="venue"><em>Radiotherapy and Oncology</em>, 2023</p><div class="meta"><a href="https://www.sciencedirect.com/science/article/pii/S016781402300018X">paper</a><a href="https://github.com/Luoxd1996/RobustNPC">code</a></div></div></article>
+</div></div>
+<div class="theme"><div class="theme-head"><h3>Annotation-efficient learning</h3><span class="span">2020–2024</span></div><p class="theme-desc">Learning accurate segmentation from few or weak labels, such as unlabeled scans and scribbles, where expert annotation is scarce.</p><div class="pubs">
+<article class="pub"><img class="thumb" src="assets/thumbs/dtc.jpg" alt="Main figure of the AAAI 2021 paper" loading="lazy"><div><h4>Semi-supervised medical image segmentation through dual-task consistency</h4><p class="authors"><b>Xiangde Luo</b>, J. Chen, T. Song, G. Wang</p><p class="venue"><em>AAAI</em>, 2021</p><div class="meta"><span class="cites">1,100+ citations</span><a href="https://arxiv.org/abs/2009.04448">paper</a><a href="https://github.com/HiLab-git/DTC">code</a></div></div></article>
+<article class="pub"><img class="thumb" src="assets/thumbs/urpc.jpg" alt="Main figure of the MedIA 2022 paper" loading="lazy"><div><h4>Semi-supervised medical image segmentation via uncertainty rectified pyramid consistency</h4><p class="authors"><b>Xiangde Luo</b>, G. Wang, W. Liao, J. Chen, T. Song, Y. Chen, S. Zhang, D. N. Metaxas, S. Zhang</p><p class="venue"><em>Medical Image Analysis</em>, 2022</p><div class="meta"><span class="cites">500+ citations</span><a href="https://www.sciencedirect.com/science/article/pii/S1361841522001645">paper</a><a href="https://github.com/HiLab-git/SSL4MIS">code</a></div></div></article>
+<article class="pub"><img class="thumb" src="assets/thumbs/dmpls.jpg" alt="Main figure of the MICCAI 2022 paper" loading="lazy"><div><h4>Scribble-supervised medical image segmentation via dual-branch network and dynamically mixed pseudo labels supervision</h4><p class="authors"><b>Xiangde Luo</b>, M. Hu, W. Liao, S. Zhai, T. Song, G. Wang, S. Zhang</p><p class="venue"><em>MICCAI</em>, 2022</p><div class="meta"><span class="badge">Student Travel Award</span><span class="cites">200+ citations</span><a href="https://arxiv.org/abs/2203.02106">paper</a><a href="https://github.com/HiLab-git/WSL4MIS">code</a></div></div></article>
+</div></div>
+<p class="note"><sup>*</sup> co-first author · ✉&#xFE0E; corresponding author · citations from Google Scholar, Nov 2026<br>Full list: <a href="https://luoxd1996.github.io/files/xiangde_luo_cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?user=dD4HLS4AAAAJ&hl=en">Google Scholar</a></p></section>
+<section id="cv"><h2>Experience &amp; education</h2><h3 class="minor">Research appointments</h3><div class="rows">
+<div class="row"><span class="yr">Nov 2024 – now</span><div>Postdoctoral Scholar, Stanford University School of Medicine<span class="sub">Advisor: Prof. Ruijiang Li</span></div></div>
+<div class="row"><span class="yr">Jul – Oct 2024</span><div>Research Assistant, West China Hospital<span class="sub">Mentor: Prof. Kang Li</span></div></div>
+<div class="row"><span class="yr">2021 – 2024</span><div>Research Intern, Shanghai Artificial Intelligence Laboratory<span class="sub">Mentor: Prof. Xiaofan Zhang</span></div></div>
+<div class="row"><span class="yr">2019 – 2020</span><div>Research Intern, SenseTime Research<span class="sub">Mentor: Dr. Tao Song</span></div></div>
+</div><h3 class="minor">Education</h3><div class="rows">
+<div class="row"><span class="yr">2018 – 2024</span><div>Ph.D. in Mechanical Engineering, University of Electronic Science and Technology of China<span class="sub">Combined master’s–Ph.D. program. Advisor: Prof. Shaoting Zhang. Dissertation: <a href="https://drive.google.com/file/d/1a_ZgTylohzLBQnGGPuqx5F8YT7lE_5zr/view?usp=drive_link">Medical Image Segmentation Using a Limited Amount of Labeled Data</a> (in Chinese)</span></div></div>
+<div class="row"><span class="yr">2014 – 2018</span><div>B.Eng. in Mechanical Design, Manufacturing and Automation, University of Electronic Science and Technology of China</div></div>
+</div><h3 class="minor">Honors</h3><div class="rows">
+<div class="row"><span class="yr">2025, 2026</span><div><a href="https://topresearcherslist.com/Home/Profile/1186355">World’s Top 2% Scientists</a>, Stanford/Elsevier</div></div>
+<div class="row"><span class="yr">2023</span><div>IEEE Transactions on Medical Imaging Distinguished Reviewer (Bronze, 2022–2023)</div></div>
+<div class="row"><span class="yr">2022</span><div><a href="https://conferences.miccai.org/2022/en/MICCAI-2022-STUDENT-TRAVEL-AWARDS.html">MICCAI Student Travel Award</a></div></div>
+</div></section>
+<section id="service"><h2>Service</h2><div class="rows">
+<div class="row"><span class="yr">Area Chair</span><div>MICCAI 2025 and 2026; AAAI 2027</div></div>
+<div class="row"><span class="yr">Challenge lead organizer</span><div><a href="https://hilab-git.github.io/SegRap2025_Challenge/">SegRap2025</a> (MICCAI 2025); <a href="https://mmis2024.vercel.app/">MMIS 2024</a> (ACM Multimedia 2024); <a href="https://segrap2023.grand-challenge.org/">SegRap2023</a> (MICCAI 2023)</div></div>
+<div class="row"><span class="yr">Journal reviewer</span><div>Science, Nature, The Lancet Digital Health, Nature Communications, eClinicalMedicine, IEEE TPAMI, Medical Image Analysis, IEEE TMI, IEEE TNNLS, IEEE TGRS, Pattern Recognition, IEEE JBHI</div></div>
+<div class="row"><span class="yr">Conference reviewer</span><div>MICCAI 2021–2026, AAAI 2022–2025, CVPR 2023–2025, ICCV 2023 and 2025</div></div>
+</div></section>
+<section id="code"><h2>Open source</h2><ul class="repos">
+<li><a href="https://github.com/HiLab-git/SSL4MIS">SSL4MIS</a><p>Implementations and benchmarks for comparing semi-supervised medical image segmentation methods.</p><span class="st">★ 2.7k</span></li>
+<li><a href="https://github.com/HiLab-git/DTC">DTC</a><p>Dual-task consistency learning for semi-supervised segmentation (AAAI 2021).</p><span class="st">★ 338</span></li>
+<li><a href="https://github.com/HiLab-git/WORD">WORD</a><p>150 abdominal CT volumes, 30,495 slices and annotations for 16 organs, with a benchmark study.</p><span class="st">★ 187</span></li>
+<li><a href="https://github.com/HiLab-git/MIDeepSeg">MIDeepSeg</a><p>Minimally interactive segmentation tool for medical image annotation.</p><span class="st">★ 129</span></li>
+<li><a href="https://github.com/Luoxd1996/nnMIL">nnMIL</a><p>Multiple instance learning for slide-level prediction in computational pathology.</p><span class="st">★ 77</span></li>
+<li><a href="https://github.com/Luoxd1996/RAOS">RAOS</a><p>Robustness benchmark for abdominal organ segmentation on challenging clinical cases.</p><span class="st">★ 62</span></li>
+</ul></section>
+<footer>luoxd96@stanford.edu · luoxd1996@gmail.com · Palo Alto, CA · updated November 2026</footer>
+</main></div>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.removeAttribute('aria-current'));
+      const a = map.get(e.target.id); if (a) a.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+})();
+</script>
+
+</body>
+</html>
