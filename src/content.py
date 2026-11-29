@@ -108,9 +108,10 @@ THEMES = {
 }
 
 
-def P(key, title, authors, venue, year, links, theme, thumb=None, badge=None, cites=None, venue_short=None):
+def P(key, title, authors, venue, year, links, theme, thumb=None, badge=None, badge_url=None, cites=None,
+      venue_short=None):
     return dict(key=key, title=title, authors=authors, venue=venue, year=year, links=links, theme=theme,
-                thumb=thumb, badge=badge, cites=cites, venue_short=venue_short or venue)
+                thumb=thumb, badge=badge, badge_url=badge_url, cites=cites, venue_short=venue_short or venue)
 
 
 # Three per research line; Xiangde is first, co-first (*) or corresponding (✉) author on each.
@@ -119,15 +120,16 @@ PUBS = [
       ["Xiangde Luo*", "X. Wang*", "F. Eweje", "X. Zhang", "J. L. Gomez Marti", "S. Cascarino", "S. Yang", "Y. Li",
        "R. Quinton", "J. Xiang", "Y. Ji", "Z. Li", "Y. Chen", "C. Bergstrom", "T. Kim", "F. M. Olguin", "K. Yuan",
        "M. Abikenari", "A. Heider", "S. Willens", "S. Rajaram", "R. West", "J. Neal", "A. Schoenfeld", "M. Diehn",
-       "C. Vanderbilt", "R. Li"],
+       "C. Vanderbilt", "R. Li✉"],
       "Cancer Cell", 2026,
       [("paper", "https://www.sciencedirect.com/science/article/pii/S1535610826003855"),
        ("preview", "https://www.sciencedirect.com/science/article/pii/S1535610826003909"),
        ("news", "https://doi.org/10.1158/2159-8290.CD-NW2026-0093"),
        ("code", "https://github.com/lilab-stanford/ELF")],
-      "path", thumb="elf", badge="Featured Article"),
+      "path", thumb="elf", badge="Featured Article",
+      badge_url="https://www.sciencedirect.com/science/article/pii/S1535610826003855"),
     P("nnmil", "nnMIL: a generalizable multiple instance learning framework for computational pathology",
-      ["Xiangde Luo", "J. Xiang", "Y. Ji", "R. Li"],
+      ["Xiangde Luo", "J. Xiang", "Y. Ji", "R. Li✉"],
       "Nature Biomedical Engineering", 2026,
       [("paper", "https://www.nature.com/articles/s41551-026-01767-8"),
        ("briefing", "https://www.nature.com/articles/s41551-026-01766-9"),
@@ -142,7 +144,7 @@ PUBS = [
 
     P("al4gtv", "Generalizable MRI-based nasopharyngeal carcinoma delineation: bridging gaps across multiple centers and raters with active learning",
       ["Xiangde Luo*", "H. Wang*", "J. Xu", "L. Li", "Y. Zhao", "Y. He", "H. Huang", "J. Xiao", "T. Song", "S. Zhang",
-       "S. Zhang", "G. Wang", "W. Liao"],
+       "S. Zhang", "G. Wang", "W. Liao✉"],
       "International Journal of Radiation Oncology, Biology, Physics", 2025,
       [("paper", "https://www.sciencedirect.com/science/article/pii/S0360301624036447"),
        ("code", "https://github.com/Luoxd1996/AL4GTVSeg"),
@@ -154,29 +156,35 @@ PUBS = [
       [("paper", "https://ieeexplore.ieee.org/document/10553522"), ("code", "https://github.com/whq-xxh/Active-GTV-Seg")],
       "rt", thumb="activegtv", venue_short="IEEE TMI"),
     P("robustnpc", "Deep learning-based accurate delineation of primary gross tumor volume of nasopharyngeal carcinoma on heterogeneous magnetic resonance imaging: a large-scale and multi-center study",
-      ["Xiangde Luo", "W. Liao", "Y. He", "F. Tang", "M. Wu", "Y. Shen", "H. Huang", "T. Song", "K. Li", "S. Zhang",
-       "S. Zhang", "G. Wang"],
+      ["Xiangde Luo", "W. Liao✉", "Y. He", "F. Tang", "M. Wu", "Y. Shen", "H. Huang", "T. Song", "K. Li", "S. Zhang",
+       "S. Zhang", "G. Wang✉"],
       "Radiotherapy and Oncology", 2023,
       [("paper", "https://www.sciencedirect.com/science/article/pii/S016781402300018X"),
        ("code", "https://github.com/Luoxd1996/RobustNPC")],
       "rt", thumb="robustnpc", venue_short="Radiother. Oncol."),
 
     P("dtc", "Semi-supervised medical image segmentation through dual-task consistency",
-      ["Xiangde Luo", "J. Chen", "T. Song", "G. Wang"],
+      ["Xiangde Luo", "J. Chen", "T. Song", "G. Wang✉"],
       "AAAI", 2021,
       [("paper", "https://arxiv.org/abs/2009.04448"), ("code", "https://github.com/HiLab-git/DTC")],
-      "seg", thumb="dtc", cites="1,100+"),
+      "seg", thumb="dtc", badge="Top 15 Influential AAAI 2021 Papers",
+      badge_url="https://resources.paperdigest.org/2025/03/most-influential-aaai-papers-2025-03-version",
+      cites="1,100+"),
     P("urpc", "Semi-supervised medical image segmentation via uncertainty rectified pyramid consistency",
-      ["Xiangde Luo", "G. Wang", "W. Liao", "J. Chen", "T. Song", "Y. Chen", "S. Zhang", "D. N. Metaxas", "S. Zhang"],
+      ["Xiangde Luo", "G. Wang✉", "W. Liao", "J. Chen", "T. Song", "Y. Chen", "S. Zhang", "D. N. Metaxas", "S. Zhang"],
       "Medical Image Analysis", 2022,
       [("paper", "https://www.sciencedirect.com/science/article/pii/S1361841522001645"),
        ("code", "https://github.com/HiLab-git/SSL4MIS")],
-      "seg", thumb="urpc", cites="500+", venue_short="MedIA"),
+      "seg", thumb="urpc", badge="ESI Highly Cited",
+      badge_url="https://webofscience.clarivate.cn/wos/woscc/full-record/WOS:000861615200007",
+      cites="500+", venue_short="MedIA"),
     P("dmpls", "Scribble-supervised medical image segmentation via dual-branch network and dynamically mixed pseudo labels supervision",
-      ["Xiangde Luo", "M. Hu", "W. Liao", "S. Zhai", "T. Song", "G. Wang", "S. Zhang"],
+      ["Xiangde Luo", "M. Hu", "W. Liao", "S. Zhai", "T. Song", "G. Wang✉", "S. Zhang"],
       "MICCAI", 2022,
       [("paper", "https://arxiv.org/abs/2203.02106"), ("code", "https://github.com/HiLab-git/WSL4MIS")],
-      "seg", thumb="dmpls", badge="Student Travel Award", cites="200+"),
+      "seg", thumb="dmpls", badge="Student Travel Award",
+      badge_url="https://conferences.miccai.org/2022/en/MICCAI-2022-STUDENT-TRAVEL-AWARDS.html",
+      cites="200+"),
 ]
 
 # Stars as listed in the CV (nnMIL from the GitHub API, 2026-11-29)

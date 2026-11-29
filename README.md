@@ -32,4 +32,5 @@ The layout and styles are in [`src/build.py`](src/build.py). The build uses only
    (`"path"`, `"rt"` or `"seg"`).
 3. Run `python3 src/build.py`.
 
-The previous Jekyll (AcademicPages) site is kept on the `jekyll-backup` branch.
+The previous Jekyll (AcademicPages) site is preserved in the history at commit `fb95c71`
+(`git checkout fb95c71` to view it).

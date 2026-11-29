@@ -13,16 +13,30 @@ FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&fam
 
 
 def authors(names, limit=10, head=5, tail=2):
-    shown = names if len(names) <= limit else names[:head] + ["…"] + names[-tail:]
-    out = []
-    for n in shown:
-        mark = ""
-        if n.endswith("*"):
-            n, mark = n[:-1], "<sup>*</sup>"
-        elif n.endswith("✉"):
-            n, mark = n[:-1], '<sup class="cm" title="Corresponding author">✉&#xFE0E;</sup>'
+    """Names may end in * (co-first) and/or ✉ (corresponding). Long lists keep the first `head`
+    and last `tail` names plus anyone marked or ME, with … for the skipped stretches."""
+    def parse(n):
+        marks = ""
+        while n and n[-1] in "*✉":
+            marks, n = n[-1] + marks, n[:-1]
+        return n, marks
+    parsed = [parse(n) for n in names]
+    keep = set(range(len(parsed)))
+    if len(parsed) > limit:
+        keep = set(range(head)) | set(range(len(parsed) - tail, len(parsed)))
+        keep |= {i for i, (n, m) in enumerate(parsed) if m or n == ME}
+    out, prev = [], -1
+    for i, (n, marks) in enumerate(parsed):
+        if i not in keep:
+            continue
+        if i != prev + 1:
+            out.append("…")
+        prev = i
+        sup = "<sup>*</sup>" if "*" in marks else ""
+        if "✉" in marks:
+            sup += '<sup class="cm" title="Corresponding author">✉&#xFE0E;</sup>'
         txt = esc(n)
-        out.append((f"<b>{txt}</b>" if n == ME else txt) + mark)
+        out.append((f"<b>{txt}</b>" if n == ME else txt) + sup)
     return ", ".join(out)
 
 
@@ -95,7 +109,7 @@ details[open] summary{margin-bottom:10px}
 .theme .span{font:500 .78rem/1 var(--font-mono);color:var(--muted)}
 .theme-desc{color:var(--muted);margin:0 0 16px;font-size:.95rem;max-width:64ch}
 .pubs{display:flex;flex-direction:column;gap:20px}
-.pub{display:grid;grid-template-columns:232px minmax(0,1fr);gap:20px;align-items:start}
+.pub{display:grid;grid-template-columns:min(232px,30%) minmax(0,1fr);gap:20px;align-items:start}
 .thumb{width:100%;max-width:100%;height:auto;display:block;background:var(--figure-bg);border-radius:8px;border:1px solid var(--line);padding:8px}
 .thumb-ph{aspect-ratio:16/10;background:var(--hema-soft);border-color:transparent;color:var(--hema);display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;gap:2px}
 .thumb-ph strong{font-size:1rem;font-weight:600;line-height:1.2}
@@ -108,9 +122,12 @@ details[open] summary{margin-bottom:10px}
 .venue em{font-style:italic}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:6px;font:400 .8rem/1.5 var(--font-mono);color:var(--muted)}
 .badge{color:var(--eosin);background:var(--eosin-soft);border-radius:4px;padding:1px 8px;font-weight:500}
+.meta a.badge{color:var(--eosin)}
+.meta a.badge:hover{text-decoration:underline;text-underline-offset:2px}
 .cites{color:var(--fg)}
 .meta a{border:0;color:var(--hema)}
-.note{font:400 .78rem/1.6 var(--font-mono);color:var(--muted);margin:0}
+h2{flex-wrap:wrap;row-gap:8px}
+.h2-note{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
 .repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .repos li{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .repos a{font:500 .9rem/1.4 var(--font-mono);border:0}
@@ -132,7 +149,12 @@ footer{color:var(--muted);font:400 .78rem/1.6 var(--font-mono);padding-top:16px;
  main{padding-top:24px}
 }
 @media (max-width:640px){
+ .shell{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
  .pub{grid-template-columns:1fr;gap:12px}
+ .meta{font-size:.7rem;gap:4px 8px}
+ h2::after{order:1}
+ .h2-note{order:2;flex-basis:100%}
+ .badge{padding:1px 6px}
  .news li,.row{grid-template-columns:1fr;gap:0}
  .repos li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
  .repos p{grid-column:1/-1;grid-row:2}
@@ -190,24 +212,26 @@ def body():
     o += [f'<li><time datetime="{d}">{t}</time><span>{h}</span></li>' for d, t, h in NEWS[NEWS_RECENT:]]
     o.append("</ul></details></section>")
 
-    o.append('<section id="research"><h2>Research &amp; selected papers</h2>')
+    o.append('<section id="research"><h2>Research &amp; selected papers'
+             '<span class="h2-note">(* co-first · ✉&#xFE0E; corresponding · full list on '
+             f'<a href="{LINK_URL["Google Scholar"]}">Google Scholar</a>)</span></h2>')
     for key, (name, span, desc) in THEMES.items():
         o.append(f'<div class="theme"><div class="theme-head"><h3>{name}</h3><span class="span">{span}</span></div>'
                  f'<p class="theme-desc">{desc}</p><div class="pubs">')
         for p in [p for p in PUBS if p["theme"] == key]:
             extra = ""
-            if p["badge"]:
+            if p["badge"] and p["badge_url"]:
+                extra += f'<a class="badge" href="{p["badge_url"]}">{esc(p["badge"])}</a>'
+            elif p["badge"]:
                 extra += f'<span class="badge">{esc(p["badge"])}</span>'
-            if p["cites"]:
-                extra += f'<span class="cites">{p["cites"]} citations</span>'
+            cites = f' · <span class="cites">{p["cites"]} citations</span>' if p["cites"] else ""
             plinks = "".join(f'<a href="{u}">{esc(l)}</a>' for l, u in p["links"])
             o.append(f'<article class="pub">{thumb(p)}<div><h4>{esc(p["title"])}</h4>'
                      f'<p class="authors">{authors(p["authors"])}</p>'
-                     f'<p class="venue"><em>{esc(p["venue"])}</em>, {p["year"]}</p>'
+                     f'<p class="venue"><em>{esc(p["venue"])}</em>, {p["year"]}{cites}</p>'
                      f'<div class="meta">{extra}{plinks}</div></div></article>')
         o.append("</div></div>")
-    o.append(f'<p class="note"><sup>*</sup> co-first author · ✉&#xFE0E; corresponding author · citations from Google Scholar, Nov 2026<br>'
-             f'Full list: <a href="{LINK_URL["CV (PDF)"]}">CV</a> · <a href="{LINK_URL["Google Scholar"]}">Google Scholar</a></p></section>')
+    o.append("</section>")
 
 
     o.append('<section id="cv"><h2>Experience &amp; education</h2><h3 class="minor">Research appointments</h3><div class="rows">')
