@@ -127,7 +127,7 @@ PUBS = [
        ("news", "https://doi.org/10.1158/2159-8290.CD-NW2026-0093"),
        ("code", "https://github.com/lilab-stanford/ELF")],
       "path", thumb="elf", badge="Featured Article",
-      badge_url="https://www.sciencedirect.com/science/article/pii/S1535610826003855"),
+      badge_url="assets/evidence/elf-featured-article.png"),  # screenshot of the Cancer Cell issue page
     P("nnmil", "nnMIL: a generalizable multiple instance learning framework for computational pathology",
       ["Xiangde Luo", "J. Xiang", "Y. Ji", "R. Li✉"],
       "Nature Biomedical Engineering", 2026,
